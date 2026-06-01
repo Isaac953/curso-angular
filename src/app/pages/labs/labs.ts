@@ -20,11 +20,11 @@ welcome = 'Bienvenido a mi primera aplicación con Angular';
   disabled = true;
   img = 'https://www.w3schools.com/howto/img_avatar.png';
 
-  person = {
-    name: 'Isaac',
+  person = signal({
+    name: 'isaac',
     age: 25,
     avatar: 'https://www.w3schools.com/howto/img_avatar.png'
-  }
+  })
 
   clickHandler(){
     alert('Hola')
@@ -39,5 +39,16 @@ welcome = 'Bienvenido a mi primera aplicación con Angular';
   keydownHandler(event: KeyboardEvent){
     const input = event.target as HTMLInputElement;
     console.log(input.value);
+  }
+
+  changeAge(event: Event){
+    const input = event.target as HTMLInputElement;
+    const newValue = input.value;
+    this.person.update(prevState => {
+      return {
+        ...prevState,
+        age: parseInt(newValue, 10)
+      }
+    });
   }
 }

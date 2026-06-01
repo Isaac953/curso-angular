@@ -20,3 +20,4 @@ Proyecto creado en Angular.
 - Clase 11: **Gestión Dinámica de Tareas en JavaScript: Creación y Eliminación**
 - Clase 12: **Estructuración de Tareas en JavaScript: Uso de Interfaces y Typing**
 - Clase 13: **Actualización de tareas con Angular y programación inmutable**
+- Clase 14: **Uso de ngIf y ngFor para control de flujos en Angular**
