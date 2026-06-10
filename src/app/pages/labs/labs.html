@@ -51,4 +51,13 @@
   <ng-template #miBloque>
     Soy Isaac y soy menor de 18
   </ng-template>
+  <hr />
+  <input type="text" [value]="person().name" (change)="changeName($event)"/>
+  <div [ngSwitch]="person().name">
+    <p *ngSwitchCase="'Isaac'">Yo soy Isaac</p>
+    <p *ngSwitchCase="'Manuel'">Yo soy Manuel</p>
+    <p *ngSwitchCase="'Francisco'">Yo soy Francisco</p>
+    <p *ngSwitchCase="'Juan'">Yo soy Juan</p>
+    <p *ngSwitchDefault>Yo no soy nadie</p>
+  </div>
 </div>

@@ -51,4 +51,15 @@ welcome = 'Bienvenido a mi primera aplicación con Angular';
       }
     });
   }
+
+    changeName(event: Event){
+    const input = event.target as HTMLInputElement;
+    const newValue = input.value;
+    this.person.update(prevState => {
+      return {
+        ...prevState,
+        name: newValue
+      }
+    });
+  }
 }

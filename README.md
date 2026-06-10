@@ -21,3 +21,4 @@ Proyecto creado en Angular.
 - Clase 12: **Estructuración de Tareas en JavaScript: Uso de Interfaces y Typing**
 - Clase 13: **Actualización de tareas con Angular y programación inmutable**
 - Clase 14: **Uso de ngIf y ngFor para control de flujos en Angular**
+- Clase 15: **Pluralización y ngSwitch en Angular para manejo de condiciones múltiples**
