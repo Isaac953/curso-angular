@@ -1,12 +1,13 @@
 import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 
 import { Task } from '../../models/task.model';
 import { dateTimestampProvider } from 'rxjs/internal/scheduler/dateTimestampProvider';
 
 @Component({
   selector: 'app-home',
-  imports: [CommonModule],
+  imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
@@ -15,19 +16,26 @@ export class Home {
     {
       id: Date.now(),
       title: 'Crear proyecto',
-      completed: false
+      completed: false,
     },
     {
       id: Date.now(),
       title: 'Crear componentes',
-      completed: false
+      completed: false,
     },
   ]);
 
-  changeHandler(event: Event) {
-    const input = event.target as HTMLInputElement;
-    const newTask = input.value;
-    this.addTask(newTask);
+  newTaskCtrl = new FormControl('', {
+    nonNullable: true,
+    validators: [Validators.required],
+  });
+
+  changeHandler() {
+    if (this.newTaskCtrl.valid) {
+      const value = this.newTaskCtrl.value;
+      this.addTask(value);
+      this.newTaskCtrl.setValue('');
+    }
   }
 
   addTask(title: string) {
@@ -36,24 +44,24 @@ export class Home {
       title,
       completed: false,
     };
-    this.tasks.update((tasks) => [...tasks, newTask])
+    this.tasks.update((tasks) => [...tasks, newTask]);
   }
 
-  deleteTask(index: number){
+  deleteTask(index: number) {
     this.tasks.update((tasks) => tasks.filter((task, position) => position !== index));
   }
 
-  updateTask(index: number){
+  updateTask(index: number) {
     this.tasks.update((tasks) => {
       return tasks.map((task, position) => {
-        if(position === index) {
+        if (position === index) {
           return {
             ...task,
-            completed: !task.completed
-          }
+            completed: !task.completed,
+          };
         }
         return task;
-      })
-    })
+      });
+    });
   }
 }

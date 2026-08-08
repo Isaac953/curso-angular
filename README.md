@@ -23,3 +23,4 @@ Proyecto creado en Angular.
 - Clase 14: **Uso de ngIf y ngFor para control de flujos en Angular**
 - Clase 15: **Pluralización y ngSwitch en Angular para manejo de condiciones múltiples**
 - Clase 16: **Manejo Avanzado de Formularios Reactivos en Angular**
+- Clase 17: **Validaciones de Inputs en Formularios Reactivos con Angular**
