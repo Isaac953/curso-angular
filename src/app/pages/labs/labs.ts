@@ -28,6 +28,9 @@ welcome = 'Bienvenido a mi primera aplicación con Angular';
   });
 
   colorCtrl = new FormControl();
+  withCtrl = new FormControl(50, {
+    nonNullable: true,
+  });
 
   constructor() {
     this.colorCtrl.valueChanges.subscribe(value => {
