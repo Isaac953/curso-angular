@@ -29,3 +29,4 @@ Proyecto creado en Angular.
 
 - Clase 18: **Validación de formularios y estilos dinámicos en Angular**
 - Clase 19: **Clases dinámicas en Angular sin mover el DOM**
+- Clase 20: **Modo edición con doble clic en Angular**
